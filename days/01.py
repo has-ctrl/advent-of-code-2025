@@ -16,7 +16,8 @@ def one(dial: int = 50, part_two: bool = False) -> int:
         if dial == 0:
             zero_counter += 1
         if part_two:
-            zero_counter += abs(rotations) - (1 if (old_dial == 0 and direction == "L") or (dial == 0 and direction == "R") else 0)
+            correction = 1 if (old_dial == 0 and direction == "L") or (dial == 0 and direction == "R") else 0
+            zero_counter += abs(rotations) - correction
     return zero_counter
 
 
